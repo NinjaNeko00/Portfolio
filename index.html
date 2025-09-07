@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My CS Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* Reset & Base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0a0a0f;
+      color: #e0e0e0;
+      line-height: 1.6;
+      background-image: 
+        radial-gradient(rgba(0, 120, 255, 0.03) 1px, transparent 1px);
+      background-size: 20px 20px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Binary Background Overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        linear-gradient(rgba(0, 120, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 120, 255, 0.05) 1px, transparent 1px);
+      background-size: 50px 50px;
+      opacity: 0.05;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Header & Nav */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid #2a2a4a;
+      backdrop-filter: blur(10px);
+      background: rgba(10, 10, 15, 0.8);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+
+    nav ul li {
+      margin-left: 2.5rem;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #a0d8ff;
+      font-weight: 500;
+      transition: color 0.3s ease, text-shadow 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #00eeff;
+      text-shadow: 0 0 8px rgba(0, 238, 255, 0.4);
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 4rem;
+      padding: 5rem 0;
+      border-bottom: 1px solid #2a2a4a;
+    }
+
+    .hero img {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 2px solid #0077cc;
+      box-shadow: 0 0 20px rgba(0, 120, 255, 0.3);
+    }
+
+    .hero-content h1 {
+      font-size: 3.5rem;
+      margin-bottom: 0.8rem;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .hero-content p {
+      margin-bottom: 1.5rem;
+      color: #a0d8ff;
+      font-size: 1.2rem;
+      max-width: 500px;
+    }
+
+    .btn {
+      padding: 0.9rem 2rem;
+      background: linear-gradient(135deg, #0077cc, #00a2ff);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 15px rgba(0, 120, 255, 0.4);
+      letter-spacing: 0.5px;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 25px rgba(0, 120, 255, 0.6);
+    }
+
+    /* Section Styling */
+    section {
+      padding: 4.5rem 0;
+      border-bottom: 1px solid #2a2a4a;
+    }
+
+    section h2 {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      font-size: 2.6rem;
+      color: #00eeff;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-shadow: 0 0 10px rgba(0, 238, 255, 0.3);
+    }
+
+    /* About Section */
+    .about p {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+      color: #b0b0d0;
+      line-height: 1.8;
+    }
+
+    /* Projects Section */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .project-card {
+      background: rgba(30, 30, 50, 0.6);
+      backdrop-filter: blur(10px);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 1px solid rgba(0, 120, 255, 0.2);
+    }
+
+    .project-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0, 120, 255, 0.25);
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-bottom: 1px solid rgba(0, 120, 255, 0.3);
+    }
+
+    .project-info {
+      padding: 1.8rem;
+    }
+
+    .project-info h3 {
+      margin-bottom: 0.8rem;
+      font-size: 1.5rem;
+      color: #a0d8ff;
+      font-weight: 600;
+    }
+
+    .project-info p {
+      color: #90a0c0;
+      margin-bottom: 1.2rem;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .project-link {
+      display: inline-block;
+      color: #00eeff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .project-link:hover {
+      color: #00aaff;
+      text-shadow: 0 0 8px rgba(0, 238, 255, 0.4);
+    }
+
+    /* Skills Section */
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.2rem;
+    }
+
+    .skill {
+      background: rgba(0, 120, 255, 0.15);
+      padding: 0.8rem 1.6rem;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      color: #00eeff;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(0, 120, 255, 0.3);
+      font-family: 'JetBrains Mono', monospace;
+      box-shadow: 0 0 10px rgba(0, 120, 255, 0.1);
+    }
+
+    .skill:hover {
+      background: rgba(0, 120, 255, 0.3);
+      transform: scale(1.08);
+      box-shadow: 0 0 15px rgba(0, 238, 255, 0.2);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2.5rem 0;
+      color: #7070a0;
+      font-size: 0.9rem;
+      border-top: 1px solid #2a2a4a;
+    }
+
+    footer p {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero-content p {
+        max-width: 100%;
+      }
+
+      .hero img {
+        margin: 0 auto 1.5rem;
+      }
+
+      .hero-content h1 {
+        font-size: 2.4rem;
+      }
+
+      nav ul {
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+      }
+
+      nav ul li {
+        margin: 0.8rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="container">
+      <img src="images\profile-picture.png" alt="Profile Picture" />
+      <div class="hero-content">
+        <h1>Hi, I'm Dane Jabez L. Herrera</h1>  
+        <p>Computer Science Student & Full-Stack Developer</p>
+        <button class="btn">Explore My Work</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="container">
+      <h2>ABOUT ME</h2>
+      <p>
+        I’m a Computer Science student passionate about algorithms, web development, application development, and artificial intelligence. 
+        I enjoy building full-stack applications, solving complex problems, and contributing to open-source projects. 
+        My current focus is on mastering React, Node.js, Python, and cloud technologies. <br>
+      </p>
+      <br>
+      <p>
+        Beyond that, I aspire to develop games that combine creativity and technical skill, and I’m also driven to pursue ethical hacking to strengthen cybersecurity and promote safe digital environments.
+      </p>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects">
+    <div class="container">
+      <h2>PROJECTS</h2>
+      <div class="projects">
+        <div class="project-card">
+          <img src="images/project1.JPG" alt="Project 1" />
+          <div class="project-info">
+            <h3>FaithFlow LMS</h3>
+            <p>Built with React & Firebase to help the club have a better experience in their faith journey .</p>
+            <a href="#" class="project-link">View Code →</a>
+          </div>
+        </div>
+        <div class="project-card">
+          <img src="images/project2.png" alt="Project 2" />
+          <div class="project-info">
+            <h3>My first Game</h3>
+            <p>A fun interactive game developed with JavaScript and Phaser.js. Focused on creativity, gameplay, and learning game development</p>
+            <a href="#" class="project-link">Play Game →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills">
+    <div class="container">
+      <h2>SKILLS</h2>
+      <div class="skills">
+        <span class="skill">Python</span>
+        <span class="skill">JavaScript</span>
+        <span class="skill">React</span>
+        <span class="skill">Node.js</span>
+        <span class="skill">Git</span>
+        <span class="skill">SQL</span>
+        <span class="skill">AWS</span>
+        <span class="skill">Linux</span>
+        <span class="skill">C++</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p></> with ❤️ by Dane | 2025</p>
+    </div>
+  </footer>
+
+</body>
+</html>
